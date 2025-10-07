@@ -146,6 +146,7 @@ void main()
         System.out.printf("Iterasi-%d\n", s + 1);
         for (int i = 0; i < 2; i++) {
             stars[i].attractOther(stars[(i + 1) % stars.length]);
+            stars[i].move(1, 2);
 
             System.out.printf("Bintang: %s\n  Lokasi: %.2f, %.2f\n", 
                     stars[i].name, stars[i].x, stars[i].y);
@@ -153,6 +154,8 @@ void main()
             for (int j = 0; j < 2; j++) {
                 int idx = ((i * 2) + j) % planets.length;
                 planets[idx].revolveStar(stars[i]);
+                planets[idx].move(2, 2);
+
                 System.out.printf("    %s\n", planets[idx].name);
             }
         }
